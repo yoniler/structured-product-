@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goldman Sachs Phoenix Autocallable Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero card glow">
+      <div>
+        <p class="eyebrow">Live structured product tracker</p>
+        <h1>Goldman Sachs Phoenix Autocallable Note</h1>
+        <div class="meta-row">
+          <span>ISIN XS3361153458</span>
+          <span>$30,000 notional</span>
+          <span>Issue 02 Jun 2026</span>
+          <span>Maturity 08 Jun 2028</span>
+        </div>
+        <div class="ticker-strip" id="tickerStrip"></div>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="gold-button">Refresh live data</button>
+        <div class="last-updated" id="lastUpdated">Not loaded yet</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-grid three" aria-labelledby="protection-title">
+        <div class="section-heading full">
+          <p class="eyebrow">Section 1</p>
+          <h2 id="protection-title">Protection Analysis</h2>
+        </div>
+        <article class="card status-card">
+          <span class="label">Coupon barrier</span>
+          <div id="couponStatus" class="pill muted">Loading</div>
+          <p id="couponStatusText" class="fineprint">All stocks must be ≥ 50% of strike on observation date.</p>
+        </article>
+        <article class="card status-card">
+          <span class="label">Principal protection</span>
+          <div id="principalStatus" class="pill muted">Loading</div>
+          <p id="principalStatusText" class="fineprint">Maturity barrier is 50%, with 100% strike star-level rescue.</p>
+        </article>
+        <article class="card status-card">
+          <span class="label">Next autocall</span>
+          <div id="autocallStatus" class="pill muted">Loading</div>
+          <p id="autocallStatusText" class="fineprint">Triggers step down from 75% to 50%.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="performance-title">
+        <div class="section-heading">
+          <p class="eyebrow">Section 2</p>
+          <h2 id="performance-title">Performance vs Strike</h2>
+        </div>
+        <div class="stock-grid" id="stockCards"></div>
+      </section>
+
+      <section aria-labelledby="period-title">
+        <div class="section-heading">
+          <p class="eyebrow">Section 3</p>
+          <h2 id="period-title">Change by Period</h2>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>1D</th>
+                  <th>5D</th>
+                  <th>1M</th>
+                  <th>YTD</th>
+                  <th>1Y</th>
+                  <th>vs Strike</th>
+                </tr>
+              </thead>
+              <tbody id="periodTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="fx-title">
+        <div class="section-heading">
+          <p class="eyebrow">Section 4</p>
+          <h2 id="fx-title">USD/ILS Exchange Rate</h2>
+        </div>
+        <div class="section-grid three">
+          <article class="card metric-card">
+            <span class="label">Entry reference rate</span>
+            <strong>₪2.8365</strong>
+            <p class="fineprint">28 May 2026 mid-market ₪2.8224 + 0.5% spread.</p>
+          </article>
+          <article class="card metric-card">
+            <span class="label">Current live mid-market</span>
+            <strong id="currentFx">—</strong>
+            <p class="fineprint" id="fxDate">Yahoo Finance ticker ILS=X</p>
+          </article>
+          <article class="card metric-card">
+            <span class="label">₪ value of $30,000</span>
+            <strong id="ilsValue">—</strong>
+            <p class="fineprint" id="ilsChange">Entry value: ₪85,095</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="coupon-title">
+        <div class="section-heading">
+          <p class="eyebrow">Section 5</p>
+          <h2 id="coupon-title">Coupon Schedule</h2>
+        </div>
+        <div class="coupon-layout">
+          <article class="card next-coupon-card">
+            <span class="label">Next coupon observation</span>
+            <h3 id="nextCouponTitle">—</h3>
+            <p id="nextCouponText">Loading live data…</p>
+            <div class="coupon-amounts">
+              <div>
+                <span class="label">Quarterly coupon</span>
+                <strong id="nextCouponUsd">—</strong>
+              </div>
+              <div>
+                <span class="label">₪ at current FX</span>
+                <strong id="nextCouponIls">—</strong>
+              </div>
+            </div>
+            <div id="nextCouponStatus" class="pill muted">Loading</div>
+          </article>
+          <article class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Q</th>
+                    <th>Observation</th>
+                    <th>Payment</th>
+                    <th>Cumulative target</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="couponTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card footer-card">
+      <div>
+        <p class="eyebrow">Product details reference</p>
+        <p>Goldman Sachs Bank Europe SE Phoenix Autocallable on APP, CRM, DASH, RDDT, SPOT. Coupon barrier: 50% of strike. Memory coupon: 4.225% quarterly. Autocall checks begin Dec 2026. Star-level rescue: any one stock at or above 100% of strike at maturity returns principal in full.</p>
+      </div>
+      <p class="fineprint">Market data is fetched live by your serverless API route, not by an AI model. This dashboard is informational only and is not financial advice.</p>
+    </footer>
+  </div>
+
+  <template id="stockCardTemplate">
+    <article class="card stock-card">
+      <div class="stock-topline">
+        <div>
+          <h3 class="stock-ticker"></h3>
+          <p class="stock-name"></p>
+        </div>
+        <div class="status-dot"></div>
+      </div>
+      <div class="price-row">
+        <strong class="live-price"></strong>
+        <span class="change-1d"></span>
+      </div>
+      <div class="mini-grid">
+        <div><span>Strike</span><b class="strike"></b></div>
+        <div><span>Barrier</span><b class="barrier"></b></div>
+        <div><span>vs Strike</span><b class="vs-strike"></b></div>
+      </div>
+      <div class="progress-block">
+        <div class="progress-labels"><span>50% barrier</span><span>100% strike</span></div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+      <p class="stock-caption"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
